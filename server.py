@@ -6,6 +6,10 @@ Catalog is synced from the F-Droid index-v2.json (5k+ open-source apps).
 Auth/admin contracts are unchanged from the v0.1 server:
   - POST /api/signup {name,email,phone,pin} -> 201 {user}
   - POST /api/login  {identifier|id|email|phone, pin} -> {user}; banned -> 403
+  - POST /api/auth/google {id_token} -> {user}; verifies the Google ID token
+    (audience = the GitHub Pages web store's OAuth client), find-or-create
+    by email; banned -> 403. CORS is enabled for https://skvirus711.github.io
+    (and localhost) for the cross-origin web store.
   - Admin endpoints need header: X-Admin-Secret: <secret>
     (env SKVIRUS_ADMIN_SECRET, else generated into admin_secret.txt)
 
@@ -54,6 +58,51 @@ FDROID_REPO = "https://f-droid.org/repo"
 INDEX_URL = os.environ.get("SKVIRUS_INDEX_URL", FDROID_REPO + "/index-v2.json")
 
 app = Flask(__name__)
+
+# ---------------------------------------------------------------------------
+# Web store (GitHub Pages) support: CORS + Google sign-in
+# The static web store is served from https://skvirus711.github.io while this
+# API lives on Render, so API responses need CORS headers for that origin
+# (plus localhost for local testing of the site).
+# ---------------------------------------------------------------------------
+GOOGLE_CLIENT_ID = ("1016173448306-qgfirsscvmaqkt2h1glggr43dthespc3"
+                    ".apps.googleusercontent.com")
+ALLOWED_ORIGINS = {"https://skvirus711.github.io"}
+
+
+def _cors_origin(origin):
+    if not origin:
+        return None
+    if origin in ALLOWED_ORIGINS:
+        return origin
+    if origin.startswith("http://localhost") or \
+            origin.startswith("http://127.0.0.1"):
+        return origin
+    return None
+
+
+@app.after_request
+def add_cors_headers(resp):
+    origin = _cors_origin(request.headers.get("Origin", ""))
+    if origin:
+        resp.headers["Access-Control-Allow-Origin"] = origin
+        resp.headers["Vary"] = "Origin"
+        resp.headers["Access-Control-Allow-Methods"] = \
+            "GET, POST, DELETE, OPTIONS"
+        resp.headers["Access-Control-Allow-Headers"] = \
+            "Content-Type, X-Admin-Secret"
+        resp.headers["Access-Control-Max-Age"] = "86400"
+    return resp
+
+
+@app.before_request
+def handle_preflight():
+    # Short-circuit CORS preflight so it succeeds even for routes Flask
+    # would otherwise answer with its automatic OPTIONS response.
+    if request.method == "OPTIONS" and \
+            _cors_origin(request.headers.get("Origin", "")):
+        return Response(status=204)
+    return None
 
 # Curated well-known packages used for /api/home featured and for the
 # sort=popular heuristic. NOTE: the F-Droid index has NO download counts,
@@ -595,6 +644,55 @@ def login():
     row = find_user(db, identifier)
     if row is None or not secrets.compare_digest(row["pin_hash"], hash_pin(pin, row["salt"])):
         return jsonify({"error": "bad_credentials"}), 401
+    if row["status"] == "banned":
+        return jsonify({"error": "banned", "user": public_user(row)}), 403
+    return jsonify({"ok": True, "user": public_user(row)})
+
+
+@app.post("/api/auth/google")
+def auth_google():
+    """Sign in with a Google ID token (from the GitHub Pages web store).
+
+    Verifies the token with Google's tokeninfo endpoint, checks the audience
+    is our OAuth client and the email is verified, then finds-or-creates the
+    user by email. Returns exactly the same shape as /api/login:
+    {ok: true, user: {...}}; banned users get 403 like PIN login.
+    Google accounts have no usable PIN: the row stores a hash of a random
+    throwaway secret so PIN login can never match it.
+    """
+    data = request.get_json(force=True, silent=True) or {}
+    id_token = (data.get("id_token") or "").strip()
+    if not id_token:
+        return jsonify({"error": "id_token_required"}), 400
+    try:
+        import requests
+        r = requests.get("https://oauth2.googleapis.com/tokeninfo",
+                         params={"id_token": id_token}, timeout=15)
+        if r.status_code != 200:
+            return jsonify({"error": "invalid_token"}), 401
+        info = r.json()
+    except Exception:
+        return jsonify({"error": "verification_unavailable"}), 502
+    if info.get("aud") != GOOGLE_CLIENT_ID:
+        return jsonify({"error": "invalid_token"}), 401
+    if info.get("email_verified") not in (True, "true"):
+        return jsonify({"error": "email_not_verified"}), 401
+    email = (info.get("email") or "").strip()
+    if not email:
+        return jsonify({"error": "invalid_token"}), 401
+    name = (info.get("name") or email.split("@")[0]).strip() or email
+    db = get_db()
+    row = find_user(db, email)
+    if row is None:
+        salt = secrets.token_hex(16)
+        cur = db.execute(
+            "INSERT INTO users (name,email,phone,pin_hash,salt,status,note,added) "
+            "VALUES (?,?,?,?,?,'active','google',?)",
+            (name, email, "", hash_pin(secrets.token_urlsafe(32), salt),
+             salt, date.today().isoformat()))
+        db.commit()
+        row = db.execute("SELECT * FROM users WHERE id=?",
+                         (cur.lastrowid,)).fetchone()
     if row["status"] == "banned":
         return jsonify({"error": "banned", "user": public_user(row)}), 403
     return jsonify({"ok": True, "user": public_user(row)})
