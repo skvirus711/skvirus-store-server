@@ -1,0 +1,258 @@
+[
+ {
+  "package": "org.schabi.newpipe",
+  "name": "NewPipe",
+  "summary": "Lightweight YouTube client, no ads, background play.",
+  "icon_url": "/api/icon/org.schabi.newpipe",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "Multimedia"
+  ],
+  "custom": true
+ },
+ {
+  "package": "org.videolan.vlc",
+  "name": "VLC",
+  "summary": "Plays almost any video and audio file or stream.",
+  "icon_url": "/api/icon/org.videolan.vlc",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "Multimedia"
+  ],
+  "custom": true
+ },
+ {
+  "package": "de.danoeh.antennapod",
+  "name": "AntennaPod",
+  "summary": "Podcast manager and player.",
+  "icon_url": "/api/icon/de.danoeh.antennapod",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "Multimedia"
+  ],
+  "custom": true
+ },
+ {
+  "package": "org.kiwix.kiwixmobile",
+  "name": "Kiwix",
+  "summary": "Read Wikipedia and books offline.",
+  "icon_url": "/api/icon/org.kiwix.kiwixmobile",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "Multimedia"
+  ],
+  "custom": true
+ },
+ {
+  "package": "com.termux",
+  "name": "Termux",
+  "summary": "Linux terminal and packages on your phone.",
+  "icon_url": "/api/icon/com.termux",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "System"
+  ],
+  "custom": true
+ },
+ {
+  "package": "org.fdroid.fdroid",
+  "name": "F-Droid",
+  "summary": "Open-source app store.",
+  "icon_url": "/api/icon/org.fdroid.fdroid",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "System"
+  ],
+  "custom": true
+ },
+ {
+  "package": "com.beemdevelopment.aegis",
+  "name": "Aegis Authenticator",
+  "summary": "2FA codes, encrypted and offline.",
+  "icon_url": "/api/icon/com.beemdevelopment.aegis",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "System"
+  ],
+  "custom": true
+ },
+ {
+  "package": "app.organicmaps",
+  "name": "Organic Maps",
+  "summary": "Offline maps and navigation.",
+  "icon_url": "/api/icon/app.organicmaps",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "System"
+  ],
+  "custom": true
+ },
+ {
+  "package": "org.mozilla.fennec_fdroid",
+  "name": "Fennec (Firefox)",
+  "summary": "Privacy-friendly Firefox build.",
+  "icon_url": "/api/icon/org.mozilla.fennec_fdroid",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "System"
+  ],
+  "custom": true
+ },
+ {
+  "package": "me.zhanghai.android.files",
+  "name": "Material Files",
+  "summary": "Clean, fast file manager.",
+  "icon_url": "/api/icon/me.zhanghai.android.files",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "System"
+  ],
+  "custom": true
+ },
+ {
+  "package": "net.gsantner.markor",
+  "name": "Markor",
+  "summary": "Notes and to-do in Markdown.",
+  "icon_url": "/api/icon/net.gsantner.markor",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "System"
+  ],
+  "custom": true
+ },
+ {
+  "package": "org.kde.kdeconnect_tp",
+  "name": "KDE Connect",
+  "summary": "Link phone with PC: files, clipboard, remote.",
+  "icon_url": "/api/icon/org.kde.kdeconnect_tp",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "System"
+  ],
+  "custom": true
+ },
+ {
+  "package": "com.shatteredpixel.shatteredpixeldungeon",
+  "name": "Shattered Pixel Dungeon",
+  "summary": "Popular roguelike dungeon crawler.",
+  "icon_url": "/api/icon/com.shatteredpixel.shatteredpixeldungeon",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "Games"
+  ],
+  "custom": true
+ },
+ {
+  "package": "io.anuke.mindustry",
+  "name": "Mindustry",
+  "summary": "Factory building and tower defense.",
+  "icon_url": "/api/icon/io.anuke.mindustry",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "Games"
+  ],
+  "custom": true
+ },
+ {
+  "package": "org.supertuxkart.stk",
+  "name": "SuperTuxKart",
+  "summary": "3D kart racing game.",
+  "icon_url": "/api/icon/org.supertuxkart.stk",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "Games"
+  ],
+  "custom": true
+ },
+ {
+  "package": "com.uberspot.a2048",
+  "name": "2048",
+  "summary": "Classic number puzzle.",
+  "icon_url": "/api/icon/com.uberspot.a2048",
+  "version_name": "",
+  "version_code": 0,
+  "size": 0,
+  "min_sdk": 0,
+  "last_updated": 0,
+  "added": 0,
+  "categories": [
+   "Games"
+  ],
+  "custom": true
+ }
+]
